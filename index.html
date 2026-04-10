@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kunal Vishwakarma | Creative Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --accent: #7000ff;
+            --bg: #020617;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        /* Ambient Background Glow */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+            z-index: -1;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        /* --- Hero Section --- */
+        header {
+            padding: 160px 20px 80px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tag {
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Content Layout --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section { padding: 60px 0; }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h2::after {
+            content: '';
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, var(--primary), transparent);
+        }
+
+        /* --- Expertise Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        /* --- Info Columns (Education & Tools) --- */
+        .info-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        @media (min-width: 768px) {
+            .info-layout { flex-direction: row; }
+            .info-col { flex: 1; }
+        }
+
+        .list-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dot {
+            width: 8px; height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* --- Mobile Navigation Fix --- */
+        @media (max-width: 480px) {
+            header { padding-top: 120px; }
+            h2 { font-size: 1.5rem; }
+            .grid { grid-template-columns: 1fr 1fr; } /* Two columns on small phones */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <nav>
+        <div class="nav-content">
+            <a href="#" class="logo">KUNAL<span>.</span></a>
+            <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">PORTFOLIO '26</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1 class="reveal">Visual Stories<br>Reimagined.</h1>
+            <p class="hero-tag reveal" style="transition-delay: 0.2s;">
+                Hi, I'm Kunal. I craft high-performance video content and visual identities that help creators and brands scale.
+            </p>
+        </header>
+
+        <section id="expertise">
+            <h2 class="reveal">Expertise</h2>
+            <div class="grid">
+                <div class="card reveal">Video Editing</div>
+                <div class="card reveal">Motion Design</div>
+                <div class="card reveal">Color Grading</div>
+                <div class="card reveal">Visual Arts</div>
+            </div>
+        </section>
+
+        <div class="info-layout">
+            <section class="info-col">
+                <h2 class="reveal">Education</h2>
+                <div class="list-item reveal">
+                    <div>
+                        <strong style="color: var(--primary);">B.Com Graduate</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-dim);">Commerce Stream</p>
+                    </div>
+                </div>
+                <div class="list-item reveal">
+                    <div>
+                        <strong style="color: var(--primary);">MAAC Certified</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-dim);">Design & Media Course</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-col">
+                <h2 class="reveal">Software</h2>
+                <div class="list-item reveal"><div class="dot"></div> Premiere Pro</div>
+                <div class="list-item reveal"><div class="dot"></div> After Effects</div>
+                <div class="list-item reveal"><div class="dot"></div> Photoshop</div>
+                <div class="list-item reveal"><div class="dot"></div> Illustrator</div>
+            </section>
+        </div>
+
+        <footer>
+            Built by Kunal Vishwakarma © 2026
+        </footer>
+    </div>
+
+    <script>
+        // Smooth Reveal Logic
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
